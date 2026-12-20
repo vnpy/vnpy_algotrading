@@ -87,8 +87,9 @@ class AlgoEngine(BaseEngine):
     def process_tick_event(self, event: Event) -> None:
         """处理行情事件"""
         tick: TickData = event.data
-        # 生成列表避免字典改变
-        algos: set[AlgoTemplate] = list(self.symbol_algo_map[tick.vt_symbol])
+
+        # 回调可能结束或启动算法，本次行情只分发给快照中的实例。
+        algos: list[AlgoTemplate] = list(self.symbol_algo_map[tick.vt_symbol])
 
         algo: AlgoTemplate
         for algo in algos:
